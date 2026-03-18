@@ -215,26 +215,26 @@ const CheckListPage = () => {
                     ))}
 
                     <div className="mt-4">
-  {newItem[cl.id] !== undefined ? (
-    <div className="space-y-3">
-      {/* The Input Area */}
-      <Input.TextArea
-        autoFocus
-        placeholder="Add an item"
-        value={newItem[cl.id]}
-        onChange={e => setNewItem(prev => ({ ...prev, [cl.id]: e.target.value }))}
-        onPressEnter={() => addItem(cl.id)}
-        // Using tailwind to force dark background and light text
-        className="bg-[#22272b] border-[#5794f7] text-white placeholder:text-[#9fadbc] rounded-[3px] hover:border-[#5794f7] focus:bg-[#22272b] focus:text-white"
-        style={{ 
-          backgroundColor: '#22272b', 
-          color: 'white', 
-          borderWidth: '2px' 
-        }}
-        autoSize={{ minRows: 2 }}
-      />
+                {newItem[cl.id] !== undefined ? (
+                  <div className="space-y-3">
+                   
+                    <Input.TextArea
+                      autoFocus
+                      placeholder="Add an item"
+                      value={newItem[cl.id]}
+                      onChange={e => setNewItem(prev => ({ ...prev, [cl.id]: e.target.value }))}
+                      onPressEnter={() => addItem(cl.id)}
+                      
+                      className="bg-[#22272b] border-[#5794f7] text-white placeholder:text-[#9fadbc] rounded-[3px] hover:border-[#5794f7] focus:bg-[#22272b] focus:text-white"
+                      style={{ 
+                        backgroundColor: '#22272b', 
+                        color: 'white', 
+                        borderWidth: '2px' 
+                      }}
+                      autoSize={{ minRows: 2 }}
+                    />
       
-      {/* The Action Buttons Row (Add, Cancel, Assign, Due Date) */}
+      
                         <div className="flex justify-between items-center">
                             <div className="flex gap-2 items-center">
                             <Button 
@@ -253,7 +253,7 @@ const CheckListPage = () => {
                             </Button>
                             </div>
                             
-                            {/* Decorative Buttons from the Trello UI */}
+                            
                             <div className="flex gap-4 text-[#9fadbc]">
                             <div className="flex items-center gap-1 cursor-pointer hover:text-white text-sm">
                                 <UserOutlined style={{ fontSize: '14px' }} /> <span>Assign</span>

@@ -111,16 +111,27 @@ const DashBoard = ({background}) => {
 }
 
     return (
-     <div style={{ backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center",height: "100vh", width:"fit " }} className='md:h-screen w-full flex flex-col md:flex-row p-10 gap-5'>
+     <div 
+        style={{ 
+            backgroundImage: `url(${background})`, 
+            backgroundSize: "cover", 
+            backgroundPosition: "center",
+            backgroundAttachment: "fixed", 
+            minHeight: "100vh" 
+        }} 
+        className='w-full flex flex-row p-10 gap-5 overflow-x-auto items-start' 
+     >
         {
             data.map((board, index) =>{
                 return(
-                <div className='rounded-lg w-[300px] bg-[#101204] px-5 py-5 text-[#CEC396] h-fit' key={index}>
+                
+                <div className='rounded-lg w-[300px] min-w-[300px] flex-shrink-0 bg-[#101204] px-5 py-5 text-[#CEC396] h-fit' key={index}>
                     <div className=' relative flex justify-between w-full'>
-                        <div>{board.name}</div>
-                        <div className='flex flex-row gap-2'>
+                        <div className="font-semibold truncate pr-2">{board.name}</div>
+                        <div className='flex flex-row gap-2 items-center'>
                             <CgCompress/>
                             <FaEllipsisH 
+                                className="cursor-pointer"
                                 onClick={() => 
                                     setActiveListMenu(prev => prev === board.id ? null : board.id)
                                 }
@@ -149,55 +160,56 @@ const DashBoard = ({background}) => {
                         </div>
                     </div>
                     {/* cards functionn */}
-                    <div className='flex justify-between items-center w-fulll pt-3 gap-5 flex-col'>
+                    <div className='flex justify-between items-center w-full pt-3 gap-5 flex-col'>
                         <div className='flex flex-col w-full'>
                             {
                                 accessCards[board.id]?.map((card) => (
                                 editingCardId !== card.id ? (
-                                    <div key={card.id} className="p-2 bg-[#1E2016] border-transparent rounded-md mt-2 h-fit w-full flex flex-row justify-between hover:border-2 hover:border-white" onClick={() => cardClicked(board.idBoard, card.id, board.id)}   >
-                                        {card.name}
+                                    <div key={card.id} className="p-2 bg-[#1E2016] border border-transparent rounded-md mt-2 h-fit w-full flex flex-row justify-between hover:border-white cursor-pointer" onClick={() => cardClicked(board.idBoard, card.id, board.id)}   >
+                                        <span className="break-words max-w-[80%]">{card.name}</span>
                                         <FaRegEdit onClick={(e) => (setEditingCardId(card.id), e.stopPropagation())} />
                                     </div>
                                     ) : (
                                         <div key={card.id} className="p-2 bg-[#1E2016] border-transparent rounded-md mt-2 h-fit w-full flex flex-row justify-between">
-                                            {card.name}
-                                            <button
-                                                className='px-2 py-1 bg-red-400 text-white'
-                                                onClick={() => (deleteCardFunction(card.id, board.id))}
-                                            >
-                                                Delete
-                                            </button>
-                                            <button
-                                                className='px-2 py-1 bg-gray-600 text-white'
-                                                onClick={() => setEditingCardId(null)}
-                                            >
-                                                Cancel
-                                            </button>
+                                            <span className="text-sm italic opacity-70">{card.name}</span>
+                                            <div className="flex gap-1">
+                                                <button
+                                                    className='px-2 py-1 bg-red-400 text-white rounded text-xs'
+                                                    onClick={() => (deleteCardFunction(card.id, board.id))}
+                                                >
+                                                    Delete
+                                                </button>
+                                                <button
+                                                    className='px-2 py-1 bg-gray-600 text-white rounded text-xs'
+                                                    onClick={() => setEditingCardId(null)}
+                                                >
+                                                    Cancel
+                                                </button>
+                                            </div>
                                         </div>
                                     )
                                 ))
                             }
                         </div>
-                        <div className='flex justify-between items-center w-fulll pt-3'>
+                        <div className='flex justify-between items-center w-full pt-3'>
                             {
                                 isInputClicked && activeInput === index ? (
-                                        <div className='flex flex-col gap-3 hover:border-white'>
-                                            <input type="text" placeholder='Enter a value or paste a link' className='h-[50px] w-[260px] p-3 rounded-lg bg-[#10120F]' onChange={(e) => setCardValue(e.target.value)}/>
+                                        <div className='flex flex-col gap-3 w-full'>
+                                            <input type="text" placeholder='Enter a value...' className='h-[40px] w-full p-3 rounded-lg bg-[#10120F] text-white outline-none border border-gray-700' onChange={(e) => setCardValue(e.target.value)}/>
                                             <div className='flex flex-row gap-3'>
-                                                <button className='bg-[#8FB8F6] text-black flex px-3 items-center justify-center rounded-md' onClick={() => (creatingCard(board.id), setIsInputClicked(false))}>Add card</button>
-                                                <button className='flex flex-row bg-[#48245D] text-white w-16 items-center justify-center rounded-md'><VscLightbulbEmpty/>Tip</button>
-                                                <button className='p-1 py-2rounded-md hover:bg-[#2A2C21]' onClick={()=>(setIsInputClicked(!isInputClicked), setActiveInput(null))}>X</button>
+                                                <button className='bg-[#8FB8F6] text-black flex px-3 py-1 items-center justify-center rounded-md text-sm font-bold' onClick={() => (creatingCard(board.id), setIsInputClicked(false))}>Add card</button>
+                                                <button className='flex flex-row bg-[#48245D] text-white px-2 py-1 items-center justify-center rounded-md text-xs'><VscLightbulbEmpty/>Tip</button>
+                                                <button className='p-1 hover:bg-[#2A2C21] rounded text-white' onClick={()=>(setIsInputClicked(!isInputClicked), setActiveInput(null))}>X</button>
                                             </div>
                                         </div>
                                     ) : (
-                                        <>
-                                            <div className='flex gap-2 justify-center items-center hover:bg-[#2A2C21] py-2 rounded-lg'>
+                                        <div className="flex flex-row justify-between items-center w-full">
+                                            <div className='flex gap-2 justify-start items-center hover:bg-[#2A2C21] py-2 px-2 rounded-lg cursor-pointer w-full' onClick={()=>(setIsInputClicked(true), setActiveInput(index))}>
                                                 <BiPlus/>
-                                                <input type="text" className={`outline-none bg-transparent`} placeholder="Add a card" onClick={()=>(setIsInputClicked(!isInputClicked), setActiveInput(index))}/>
+                                                <span className="text-sm">Add a card</span>
                                             </div>
-                                            
-                                            <FiPlusSquare/>
-                                        </>
+                                            <FiPlusSquare className="cursor-pointer"/>
+                                        </div>
                                 )
                             }
                         </div>
@@ -206,24 +218,25 @@ const DashBoard = ({background}) => {
              ) })
         }
         {/* Add list function */}
-        <div className='p-2 flex flex-row gap-5 rounded-md bg-slate-50 h-fit w-[250px] items-center justify-start cursor-pointer flex-wrap' >
-            {
-                openAddAnother ? (
-                    <div className='flex flex-col w-full'>
-                        <input type="text"  placeholder='Enter list name...' className='p-2' onChange={(e) => setNewList(e.target.value)}/>
-                        <div className='flex flex-row'>
-                            <button className='p-2 bg-' onClick={()=>(setOpenAddAnother(false), addingNewList(newList, boardId))}>Add list</button>
-                            <button className='p-2 hover:bg-[#1E2016]' onClick={()=>setOpenAddAnother(!openAddAnother)}><RxCross2 /></button>
+        <div className='flex-shrink-0 w-[250px]'>
+            <div className={`p-2 flex flex-row gap-5 rounded-md ${openAddAnother ? 'bg-white text-black' : 'bg-white/20 hover:bg-white/30 text-white'} h-fit items-center justify-start cursor-pointer transition-all`}>
+                {
+                    openAddAnother ? (
+                        <div className='flex flex-col w-full gap-2'>
+                            <input type="text" autoFocus placeholder='Enter list name...' className='p-2 text-black bg-gray-100 rounded outline-none border border-blue-400' onChange={(e) => setNewList(e.target.value)}/>
+                            <div className='flex flex-row gap-2'>
+                                <button className='px-3 py-1 bg-blue-600 text-white rounded text-sm' onClick={()=>(setOpenAddAnother(false), addingNewList(newList, boardId))}>Add list</button>
+                                <button className='p-2 hover:bg-gray-200 rounded text-black' onClick={()=>setOpenAddAnother(!openAddAnother)}><RxCross2 /></button>
+                            </div>
                         </div>
-                        
-                    </div>
-                    ) : (
-                    <div className='flex flex-row justify-center items-center gap-1' onClick={()=>setOpenAddAnother(true)}>
-                        <BiPlus />
-                        <p>Add another list</p>
-                    </div>
-                )
-            }
+                        ) : (
+                        <div className='flex flex-row justify-center items-center gap-1 w-full' onClick={()=>setOpenAddAnother(true)}>
+                            <BiPlus />
+                            <p>Add another list</p>
+                        </div>
+                    )
+                }
+            </div>
         </div>
       </div>
     )
